@@ -121,10 +121,15 @@ clock was set during summer, use `RESMED_CLOCK_OFFSET_MINUTES` to give the summe
 ## Development
 
 ```bash
-cd app/backend && uv run pytest -q                  # backend tests
-cd app/backend && uv run ruff check src tests && uv run ruff format src tests
-cd app/frontend && npm run lint && npm test && npm run build   # frontend lint (oxlint + tsc), tests (vitest), build
+./validate.sh                 # everything below + shellcheck; run before pushing
+app/backend/validate.sh       # uv lock check, ruff (fix, format, check), ty type check, pytest
+app/frontend/validate.sh      # npm ci, oxlint, oxfmt (format + check), tsc, vitest, vite build
 ```
+
+The validate scripts apply lint fixes and formatting, then check. CI (`.github/workflows/ci.yml`) runs the
+backend and frontend gates as parallel jobs on every push to `main` and every pull request, fails if they
+leave any file changed (i.e. the pushed code wasn't formatted), and runs shellcheck on the scripts.
+CI has no SD card data: tests use synthetic data.
 
 Project layout:
 

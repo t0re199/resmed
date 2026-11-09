@@ -1,0 +1,61 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app/backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.9.22"
+          python-version: "3.12"   # app/backend/.python-version
+          enable-cache: true
+          cache-dependency-glob: app/backend/uv.lock
+      - name: Install (locked)
+        run: uv sync --frozen
+      - name: Validate (lock check, ruff, ty, pytest)
+        # data/ (the SD card) is not in the repository: the tests run on synthetic data.
+        run: ./validate.sh
+      - name: No changes left by the formatters
+        # validate.sh applies ruff fixes and formatting; in CI any change means the pushed
+        # code was not formatted, so fail and show what differs.
+        run: git diff --exit-code
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app/frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"   # Vite 8 / Vitest 5 need >= 22.12
+          cache: npm
+          cache-dependency-path: app/frontend/package-lock.json
+      - name: Validate (npm ci, oxlint, oxfmt, tsc, vitest, build)
+        run: ./validate.sh
+      - name: No changes left by the formatter
+        run: git diff --exit-code
+
+  scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: shellcheck   # preinstalled on ubuntu runners
+        run: shellcheck validate.sh scripts/*.sh app/*/validate.sh

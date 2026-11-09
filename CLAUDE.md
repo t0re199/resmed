@@ -9,10 +9,13 @@ Python/FastAPI backend parses the EDF files; React frontend in `app/frontend/` v
 ./scripts/dev.sh                 # backend :8000 + frontend :5173 (Ctrl+C stops both)
 ./scripts/backend.sh             # API only, auto-reload
 ./scripts/frontend.sh            # Vite dev server, proxies /api -> :8000
-cd app/backend && uv run pytest -q    # backend tests
-cd app/backend && uv run ruff check src tests && uv run ruff format src tests
-cd app/frontend && npm run lint && npm test && npm run build
+./validate.sh                    # full gate (backend + frontend + shellcheck); run before committing
+app/backend/validate.sh          # uv lock --check, ruff check --fix, ruff format, ty check, pytest
+app/frontend/validate.sh         # npm ci, oxlint, oxfmt, tsc, vitest, vite build
 ```
+
+Linters: ruff + ty (backend, config in `app/backend/pyproject.toml`), oxlint + oxfmt (frontend). CI in
+`.github/workflows/ci.yml` runs both gates and fails on any diff they leave. Tests must not need `data/`.
 
 Layout: `app/backend/` (uv project, Python ≥ 3.12, deps in its `pyproject.toml`, never pip) and
 `app/frontend/` (npm). `data/`, `.cache/`, `docs/`, `scripts/` stay at the repo root.
