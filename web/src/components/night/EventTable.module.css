@@ -1,0 +1,45 @@
+.wrap {
+  max-height: 420px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+}
+
+.row {
+  cursor: pointer;
+}
+
+.row:hover {
+  background: var(--hover-wash);
+}
+
+.selected {
+  background: var(--accent-wash);
+}
+
+.selected:hover {
+  background: var(--accent-wash);
+}
+
+.type {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.swatch {
+  width: 3px;
+  height: 14px;
+  border-radius: 2px;
+  flex: none;
+}
+
+.rowButton {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--accent-text);
+  cursor: pointer;
+  text-decoration: underline;
+  font-size: 0.85rem;
+}

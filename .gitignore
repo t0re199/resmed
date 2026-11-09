@@ -1,0 +1,47 @@
+# IDE
+.idea/
+.vscode/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# MacOS
+.DS_Store
+
+# Per-machine Claude Code local settings
+**/.claude/settings.local.json
+
+# Data (personal health data from the SD card — never commit)
+.other/
+data/
+*.edf
+*.crc
+*.tgt
+
+# Analysis cache (derived from data/)
+.cache/
+
+# Frontend
+node_modules/
+*.tsbuildinfo
+.vite/
+coverage/
+
+# Dist
+dist/
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# Logs & temp files
+*.log
+*.out.txt

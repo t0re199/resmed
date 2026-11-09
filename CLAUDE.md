@@ -1,0 +1,50 @@
+# CLAUDE.md
+
+Sleep analyzer for a ResMed AirSense 10 AutoSet CPAP (SD card dump in `data/`, label R222-7126/2).
+Python/FastAPI backend parses the EDF files; React frontend in `web/` visualizes nights, weeks, months.
+
+## Commands
+
+```bash
+./scripts/dev.sh                 # backend :8000 + frontend :5173 (Ctrl+C stops both)
+./scripts/backend.sh             # API only, auto-reload
+./scripts/frontend.sh            # Vite dev server, proxies /api -> :8000
+uv run pytest -q                 # backend tests
+uv run ruff check src tests && uv run ruff format src tests
+cd web && npm run lint && npm test && npm run build
+```
+
+Python ≥ 3.12 via `uv` (deps in `pyproject.toml`, never pip). Node via npm in `web/`.
+
+## Architecture
+
+- `src/resmed/edf.py` – hand-written EDF/EDF+ reader (ResMed files are slightly non-standard: EDF+D, truncated records). No third-party EDF lib.
+- `src/resmed/loader.py` – scans `data/DATALOG/*/`, groups files into nights, reads `STR.edf` daily records.
+- `src/resmed/analysis.py` – events, percentiles, sleep/wake estimate, per-night time series.
+- `src/resmed/store.py` – in-memory index + `.cache/summaries.json` (keyed by file size/mtime fingerprint; bump `CACHE_VERSION` when summary output changes).
+- `src/resmed/api.py` – FastAPI routes; also serves `web/dist` with SPA fallback when built.
+- `docs/api.md` – **the API contract** between backend and frontend. Change it together with both sides.
+- `web/` – Vite + React + TS + ECharts + TanStack Query. Week/month aggregation happens client-side from `NightSummary[]`.
+
+## Domain facts (verified against this card — don't re-derive)
+
+- Night key = evening date, noon-to-noon in **local** time (`clock.night_of`).
+- One `PLD`/`BRP` file per mask-on period; gaps between them = mask off.
+- `EVE` annotations are stamped at the event **end**; start = onset − duration. Hypopneas have no duration.
+- Event labels: `Obstructive Apnea`, `Central Apnea`, `Hypopnea`, `Apnea` (unclassified); `CSL` has `CSR Start/End`.
+- Units in files: Leak L/s (API: L/min ×60), TidVol L (API: mL ×1000), BRP flow L/s (API: L/min).
+- `STR.edf` covers only the last ~418 days; `MaskOn/MaskOff` are minutes since noon (10 slots/day), −1 = empty.
+- Computed AHI matches the device `STR` AHI (r ≈ 0.997) — use that as a regression check after analysis changes.
+- SpO2/Pulse (`SAD`) are all −1: no oximeter attached.
+- Sleep/wake is a **heuristic** from breathing variability, leak and settling time (thresholds at the top of `analysis.py`). Always label it as estimated in the UI.
+
+## Conventions
+
+- `data/` and `.cache/` contain personal health data: never commit, never send to external services.
+- Time: the device clock has a fixed offset and does **not** observe DST (bed/wake times shifted ~1 h
+  at every EU DST change in 2024–26; the clock was set in winter). Backend analysis runs on naive device
+  time internally; `src/resmed/clock.py` converts at the edges: API emits UTC (`...Z`), `Meta.timeZone`
+  (default: this computer's zone, env `RESMED_TZ`) and `clockOffsetMinutes` (default: zone's standard
+  offset, env `RESMED_CLOCK_OFFSET_MINUTES`). Frontend displays in `Meta.timeZone`, never the browser's:
+  use `timestampMs`/`formatDeviceTime`/`localTimeMs` from `web/src/lib/dates.ts`.
+- No Claude attribution in commits or PRs (enforced in `.claude/settings.json`).

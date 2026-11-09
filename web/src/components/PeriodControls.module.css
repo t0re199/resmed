@@ -1,0 +1,92 @@
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.preset {
+  border: 1px solid transparent;
+  background: none;
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.preset:hover {
+  background: var(--hover-wash);
+}
+
+.presetActive {
+  composes: preset;
+  background: var(--accent-wash);
+  border-color: var(--accent);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.presetActive:hover {
+  background: var(--accent-wash);
+}
+
+.navigator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rangeLabel {
+  min-width: 13em;
+  text-align: center;
+  font-weight: 600;
+}
+
+.rangeNote {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.custom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.dateInput {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  padding: 4px 6px;
+  min-height: 32px;
+}
+
+.label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.spacer {
+  flex: 1;
+}
