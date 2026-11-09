@@ -23,4 +23,86 @@ build-backend = "uv_build"
 dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.4",
+    "ty>=0.0.99",
 ]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+# First-party detection for import sorting. `.venv` is in ruff's default `exclude`.
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+# Preview is needed for RUF027/RUF029; explicit-preview-rules keeps every other preview rule off.
+preview = true
+explicit-preview-rules = true
+select = [
+    "E4", # import-related errors
+    "E7", # statement-related errors
+    "E9", # runtime/syntax errors
+    "F", # pyflakes correctness checks
+    "ASYNC", # async/await correctness checks
+    "G004", # fstrings in logs
+    "E402", # module imports not at top of file
+    "PLC0415", # import inside function/class (import-outside-top-level)
+    "TID252", # relative imports
+    "F401", # unused imports
+    "F841", # unused variable
+    "B023", # function uses loop variable
+    "F811", # redefinition of unused name
+    "T201", # block print statement
+    "S101", # assert
+    "B006", # mutable default arguments
+    "F821", # undefined name
+    "SIM102", # nested if simplifiable
+    "PLW0603", # global statement
+    "PYI042", # snake notation for alias
+    "N801", # snake notation
+    "N802", # snake notation
+    "N803", # snake notation
+    "N804", # snake notation
+    "N805", # snake notation
+    "N806", # snake notation
+    "ANN001", # missing type in function
+    "ANN201", # missing return type for public function
+    "ANN202", # missing return type
+    "ANN204", # missing return type
+    "ANN205", # missing return type
+    "ANN206", # missing return type
+    "ARG001", # unused function argument
+    "B011", # assert False
+    "B012", # return/break/continue inside finally
+    "B018", # useless expression
+    "B905", # zip() without explicit strict=
+    "B909", # mutation of loop iterable
+    "RUF027", # missing f-string syntax
+    "RUF022", # unsorted dunder all
+    "RUF006", # unreferenced asyncio.create_task result
+    "RUF029", # async function that never awaits
+    "I001", # unsorted imports
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"] # pytest asserts
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[tool.ruff.format]
+# Defaults made explicit; `line-length = 100` above is shared by the linter and the formatter.
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
+docstring-code-format = false
+
+[tool.ty.environment]
+python-version = "3.12"
+# First-party module search path (`resmed` lives in src/); third-party resolves from `.venv`.
+root = ["./src"]
+
+[tool.ty.src]
+# Only our code: `.venv`, caches and anything gitignored are never checked.
+include = ["src", "tests"]
+
+[tool.ty.terminal]
+error-on-warning = true

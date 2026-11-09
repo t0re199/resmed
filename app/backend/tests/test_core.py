@@ -47,13 +47,7 @@ def _write_edf(
         + f(str(ns), 4)
     )
     hdr += b"".join(f(k, 16) for k in signals) + f("", 80) * ns + f("u", 8) * ns
-    hdr += (
-        f("0", 8) * ns
-        + f("100", 8) * ns
-        + f("0", 8) * ns
-        + f("1000", 8) * ns
-        + f("", 80) * ns
-    )
+    hdr += f("0", 8) * ns + f("100", 8) * ns + f("0", 8) * ns + f("1000", 8) * ns + f("", 80) * ns
     hdr += f(str(spr), 8) * ns + f("", 32) * ns
     body = b""
     for r in range(n_rec):
@@ -126,8 +120,6 @@ def test_hypnogram_stable_breathing_is_sleep_and_gap_is_mask_off() -> None:
 
 
 def test_clock_fixed_offset_device_to_utc_and_local() -> None:
-    from resmed.clock import Clock
-
     c = Clock("Europe/Berlin")  # default offset = standard (CET, +60)
     assert c.offset_minutes == 60
     # Summer night: device 22:30 (CET clock) == 21:30 UTC == 23:30 CEST local.

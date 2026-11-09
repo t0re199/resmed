@@ -149,11 +149,7 @@ def read_edf(path: str | Path, signals: set[str] | None = None) -> EDF:
     if n_records < 0 or n_records > available:
         n_records = available
     body = np.frombuffer(body, dtype="<i2", count=n_records * rec_samples)
-    body = (
-        body.reshape(n_records, rec_samples)
-        if n_records
-        else body.reshape(0, rec_samples)
-    )
+    body = body.reshape(n_records, rec_samples) if n_records else body.reshape(0, rec_samples)
 
     sigs: dict[str, Signal] = {}
     annotations: list[Annotation] = []

@@ -11,9 +11,9 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
-from .analysis import detail
-from .clock import default_clock
-from .store import Store
+from resmed.analysis import detail
+from resmed.clock import default_clock
+from resmed.store import Store
 
 # Layout: <repo>/app/backend/src/resmed/api.py
 APP_ROOT = Path(__file__).resolve().parents[3]
@@ -27,13 +27,15 @@ app.add_middleware(GZipMiddleware, minimum_size=2048)
 store = Store(DATA_DIR)
 
 
-def _date(value: str | None, name: str) -> date | None:
-    if value is None:
-        return None
+def _parse_date(value: str, name: str) -> date:
     try:
         return date.fromisoformat(value)
     except ValueError:
         raise HTTPException(400, f"invalid {name}: expected YYYY-MM-DD") from None
+
+
+def _date(value: str | None, name: str) -> date | None:
+    return None if value is None else _parse_date(value, name)
 
 
 @app.get("/api/meta")
@@ -51,8 +53,7 @@ def nights(
 
 @app.get("/api/nights/{night}")
 def night_detail(night: str, step: int = Query(10, ge=2, le=300)) -> dict:
-    d = _date(night, "date")
-    assert d is not None
+    d = _parse_date(night, "date")
     n = store.night(d)
     summary = store.summaries.get(d)
     if n is None or summary is None:

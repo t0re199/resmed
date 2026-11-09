@@ -38,14 +38,12 @@ def _system_zone_name() -> str:
 def _standard_offset(tz: ZoneInfo) -> timedelta:
     """The zone's non-DST offset: DST always adds time, so take the smaller of Jan/Jul."""
     year = datetime.now().year
-    offsets = [
-        datetime(year, m, 15, 12, tzinfo=tz).utcoffset() or timedelta(0) for m in (1, 7)
-    ]
+    offsets = [datetime(year, m, 15, 12, tzinfo=tz).utcoffset() or timedelta(0) for m in (1, 7)]
     return min(offsets)
 
 
 class Clock:
-    def __init__(self, zone: str | None = None, offset_minutes: int | None = None):
+    def __init__(self, zone: str | None = None, offset_minutes: int | None = None) -> None:
         name = zone or os.environ.get("RESMED_TZ") or _system_zone_name()
         try:
             self.tz = ZoneInfo(name)
@@ -86,19 +84,25 @@ class Clock:
         return (self.to_local(device).replace(tzinfo=None) - NOON).date()
 
 
-_default: Clock | None = None
+class _DefaultClock:
+    """Process-wide default clock, created lazily so the env is read on first use."""
+
+    def __init__(self) -> None:
+        self.clock: Clock | None = None
+
+
+_default = _DefaultClock()
 
 
 def default_clock() -> Clock:
-    global _default
-    if _default is None:
-        _default = Clock()
-    return _default
+    clock = _default.clock
+    if clock is None:
+        clock = _default.clock = Clock()
+    return clock
 
 
 def set_default_clock(clock: Clock) -> None:
-    global _default
-    _default = clock
+    _default.clock = clock
 
 
 __all__ = ["Clock", "default_clock", "set_default_clock"]

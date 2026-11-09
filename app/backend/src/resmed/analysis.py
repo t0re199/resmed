@@ -8,9 +8,9 @@ from datetime import date, datetime, timedelta
 
 import numpy as np
 
-from .clock import default_clock
-from .edf import read_edf
-from .loader import NightFiles, StrDay
+from resmed.clock import default_clock
+from resmed.edf import read_edf
+from resmed.loader import NightFiles, StrDay
 
 EPOCH = 30.0  # seconds per sleep/wake epoch
 PLD_RATE = 0.5  # Hz
@@ -197,10 +197,10 @@ def segment_wake(seg: Segment, events: list[Event]) -> np.ndarray:
             z = np.zeros(n_ep)
             return z, z
         s1, s2, c = epoch_sums(x)
-        S1, S2, C = (_centered_sum(a, 5) for a in (s1, s2, c))
-        C = np.maximum(C, 1)
-        mean = S1 / C
-        std = np.sqrt(np.maximum(S2 / C - mean * mean, 0))
+        w1, w2, wc = (_centered_sum(a, 5) for a in (s1, s2, c))
+        wc = np.maximum(wc, 1)
+        mean = w1 / wc
+        std = np.sqrt(np.maximum(w2 / wc - mean * mean, 0))
         return mean, std
 
     mv_mean, mv_std = windowed(mv)
@@ -345,9 +345,7 @@ def summarize(n: Night) -> dict:
     ):
         arrs = [s.data[name] for s in n.segments if name in s.data]
         stats[name] = (
-            _pct(np.concatenate(arrs))
-            if arrs
-            else {"p50": None, "p95": None, "max": None}
+            _pct(np.concatenate(arrs)) if arrs else {"p50": None, "p95": None, "max": None}
         )
 
     apneas = counts["obstructive"] + counts["central"] + counts["unclassified"]
@@ -381,7 +379,7 @@ def detail(n: Night, summary: dict, step: int) -> dict:
     step = int(min(300, max(2, step)))
     total = (n.end - n.start).total_seconds()
     n_bins = int(np.ceil(total / step)) or 1
-    series: dict[str, list] = {"start": iso(n.start), "stepSec": step}
+    series: dict[str, str | int | list[float | None]] = {"start": iso(n.start), "stepSec": step}
     for name, _ in PLD_SIGNALS.values():
         acc = np.zeros(n_bins, dtype=np.float64)
         cnt = np.zeros(n_bins, dtype=np.int32)
@@ -395,16 +393,13 @@ def detail(n: Night, summary: dict, step: int) -> dict:
             np.add.at(cnt, b, 1)
         with np.errstate(invalid="ignore", divide="ignore"):
             mean = acc / cnt
-        series[name] = [round(float(x), 3) if c else None for x, c in zip(mean, cnt)]
+        series[name] = [round(float(x), 3) if c else None for x, c in zip(mean, cnt, strict=True)]
     return {
         "summary": summary,
         "segments": [{"start": iso(s.start), "end": iso(s.end)} for s in n.segments],
-        "hypnogram": [
-            {"start": iso(a), "end": iso(b), "state": st} for a, b, st in n.hypnogram
-        ],
+        "hypnogram": [{"start": iso(a), "end": iso(b), "state": st} for a, b, st in n.hypnogram],
         "events": [
-            {"time": iso(e.start), "type": e.type, "durationSec": e.duration}
-            for e in n.events
+            {"time": iso(e.start), "type": e.type, "durationSec": e.duration} for e in n.events
         ],
         "csr": [{"start": iso(a), "end": iso(b)} for a, b in n.csr],
         "series": series,

@@ -18,8 +18,8 @@ from datetime import date, datetime, timedelta
 from functools import cached_property
 from pathlib import Path
 
-from .clock import default_clock
-from .edf import read_edf, read_header
+from resmed.clock import default_clock
+from resmed.edf import read_edf, read_header
 
 
 def night_of(ts: datetime) -> date:
@@ -76,7 +76,7 @@ class StrDay:
 class Card:
     """An SD card dump on disk."""
 
-    def __init__(self, root: str | Path):
+    def __init__(self, root: str | Path) -> None:
         self.root = Path(root)
 
     @cached_property

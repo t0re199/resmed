@@ -11,10 +11,10 @@ from pathlib import Path
 
 import numpy as np
 
-from .analysis import Night, iso, load_night, summarize
-from .clock import default_clock
-from .edf import read_edf
-from .loader import Card, NightFiles, StrDay, night_of
+from resmed.analysis import Night, iso, load_night, summarize
+from resmed.clock import default_clock
+from resmed.edf import read_edf
+from resmed.loader import Card, NightFiles, StrDay, night_of
 
 log = logging.getLogger(__name__)
 
@@ -23,15 +23,11 @@ NIGHT_CACHE_SIZE = 48
 
 
 class Store:
-    def __init__(self, data_dir: str | Path, cache_dir: str | Path | None = None):
+    def __init__(self, data_dir: str | Path, cache_dir: str | Path | None = None) -> None:
         self.card = Card(data_dir)
-        self.cache_path = (
-            Path(cache_dir or Path(data_dir).parent / ".cache") / "summaries.json"
-        )
+        self.cache_path = Path(cache_dir or Path(data_dir).parent / ".cache") / "summaries.json"
         self._lock = threading.Lock()
-        self._nights: OrderedDict[date, Night | None] = (
-            OrderedDict()
-        )  # small LRU of parsed nights
+        self._nights: OrderedDict[date, Night | None] = OrderedDict()  # small LRU of parsed nights
         self.reload()
 
     # ------------------------------------------------------------ indexing
@@ -76,9 +72,7 @@ class Store:
             fresh[key] = {"fp": fp, "summary": summary}
         if computed or len(fresh) != len(cache):
             self.cache_path.parent.mkdir(parents=True, exist_ok=True)
-            self.cache_path.write_text(
-                json.dumps({"version": CACHE_VERSION, "nights": fresh})
-            )
+            self.cache_path.write_text(json.dumps({"version": CACHE_VERSION, "nights": fresh}))
         log.info("indexed %d nights (%d recomputed)", len(out), computed)
         return out
 
@@ -143,9 +137,8 @@ class Store:
                 count = min(len(f.data) - src_lo, n - dst_lo)
                 if count <= 0:
                     continue
-                flow[dst_lo : dst_lo + count] = (
-                    f.data[src_lo : src_lo + count] * 60.0
-                )  # L/s -> L/min
+                # L/s -> L/min
+                flow[dst_lo : dst_lo + count] = f.data[src_lo : src_lo + count] * 60.0
                 if p is not None:
                     press[dst_lo : dst_lo + count] = p.data[src_lo : src_lo + count]
 
