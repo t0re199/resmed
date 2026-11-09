@@ -12,11 +12,11 @@ run app/backend/validate.sh
 run app/frontend/validate.sh
 
 # Shell scripts: syntax always, shellcheck when installed (CI always has it).
-for script in validate.sh scripts/*.sh app/*/validate.sh; do
+for script in validate.sh run.sh scripts/*.sh app/*/validate.sh; do
   run bash -n "$script"
 done
 if command -v shellcheck >/dev/null 2>&1; then
-  run shellcheck validate.sh scripts/*.sh app/*/validate.sh
+  run shellcheck validate.sh run.sh scripts/*.sh app/*/validate.sh
 else
   echo "==> shellcheck not installed, skipped (brew install shellcheck)"
 fi

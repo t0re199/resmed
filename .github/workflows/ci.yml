@@ -58,4 +58,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: shellcheck   # preinstalled on ubuntu runners
-        run: shellcheck validate.sh scripts/*.sh app/*/validate.sh
+        run: shellcheck validate.sh run.sh scripts/*.sh app/*/validate.sh

@@ -6,7 +6,8 @@ Python/FastAPI backend parses the EDF files; React frontend in `app/frontend/` v
 ## Commands
 
 ```bash
-./scripts/dev.sh                 # backend :8000 + frontend :5173 (Ctrl+C stops both)
+./run.sh                         # use the app: builds app/frontend/dist if stale, one server on :8000
+./scripts/dev.sh                 # develop: backend :8000 + Vite :5173 with hot reload (Ctrl+C stops both)
 ./scripts/backend.sh             # API only, auto-reload
 ./scripts/frontend.sh            # Vite dev server, proxies /api -> :8000
 ./validate.sh                    # full gate (backend + frontend + shellcheck); run before committing

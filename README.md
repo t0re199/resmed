@@ -48,23 +48,24 @@ Requirements: [uv](https://docs.astral.sh/uv/) and Node.js ≥ 20 (macOS or Linu
 2. **Start the app**:
 
    ```bash
-   ./scripts/dev.sh
+   ./run.sh
    ```
 
-   Then open **http://localhost:5173**. The first start indexes the whole card (a few seconds). Results
-   are cached in `.cache/`, so later starts are instant. Press `Ctrl+C` to stop.
+   Then open **http://127.0.0.1:8000**. The first run installs and builds the web interface (rebuilt only
+   when its code changes) and indexes the whole card (a few seconds); results are cached in `.cache/`, so
+   later starts are quick. Press `Ctrl+C` to stop. Use `PORT=8080 ./run.sh` for another port, `./run.sh --build`
+   to force a rebuild.
 
 3. **Update with new data**: copy a fresh SD card dump over `data/` and click **Reload data** in the app.
 
-### Other ways to run
+### Development mode
+
+For working on the code, with hot reload on both sides:
 
 ```bash
+./scripts/dev.sh         # backend :8000 + Vite dev server, open http://localhost:5173
 ./scripts/backend.sh     # API only, http://127.0.0.1:8000 (auto-reloads on code changes)
 ./scripts/frontend.sh    # React dev server only, http://localhost:5173 (proxies /api to :8000)
-
-# Single server, no Node at runtime: build the UI once, then the backend serves it
-(cd app/frontend && npm install && npm run build)
-(cd app/backend && uv run resmed)   # http://127.0.0.1:8000
 ```
 
 ## Configuration
@@ -76,6 +77,7 @@ All optional, set as environment variables (e.g. `RESMED_TZ=Europe/Rome ./script
 | `RESMED_DATA` | `./data` | Folder containing the SD card dump |
 | `RESMED_TZ` | this computer's time zone | IANA time zone where the machine is used; all times are shown in it |
 | `RESMED_CLOCK_OFFSET_MINUTES` | that zone's winter offset (e.g. `60` for CET) | Offset of the machine's clock from UTC (see *Time handling*) |
+| `PORT` | `8000` | Port used by `./run.sh` |
 | `BACKEND_PORT` / `FRONTEND_PORT` | `8000` / `5173` | Ports used by `scripts/dev.sh` (`BACKEND_PORT` also by `backend.sh` and the Vite proxy) |
 
 ## How it works
@@ -146,7 +148,8 @@ app/
     tests/              backend tests
   frontend/             React + TypeScript + ECharts + TanStack Query (see app/frontend/README.md)
 docs/api.md             API contract between backend and frontend
-scripts/                backend.sh, frontend.sh, dev.sh
+run.sh                  build the UI if needed and serve the app on :8000
+scripts/                backend.sh, frontend.sh, dev.sh (development, hot reload)
 data/                   SD card dump (git-ignored)
 ```
 
