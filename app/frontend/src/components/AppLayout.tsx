@@ -36,7 +36,9 @@ export function AppLayout(): ReactElement {
             {device !== undefined && (
               <div className={styles.device}>
                 {device.model} · serial {device.serial}
-                {meta.data?.lastNight !== undefined && meta.data.lastNight !== null && ` · last night recorded ${meta.data.lastNight}`}
+                {meta.data?.lastNight !== undefined &&
+                  meta.data.lastNight !== null &&
+                  ` · last night recorded ${meta.data.lastNight}`}
               </div>
             )}
           </div>

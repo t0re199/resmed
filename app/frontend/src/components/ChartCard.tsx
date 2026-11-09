@@ -15,7 +15,15 @@ interface ChartCardProps {
   readonly children: ReactNode;
 }
 
-export function ChartCard({ title, subtitle, actions, legend, table, stale = false, children }: ChartCardProps): ReactElement {
+export function ChartCard({
+  title,
+  subtitle,
+  actions,
+  legend,
+  table,
+  stale = false,
+  children,
+}: ChartCardProps): ReactElement {
   const [showTable, setShowTable] = useState(false);
   const titleId = useId();
   return (

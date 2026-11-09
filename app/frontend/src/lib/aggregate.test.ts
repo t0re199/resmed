@@ -47,7 +47,10 @@ describe('summarizeNights', () => {
   it('averages per-night values, sums events, and computes AHI from totals', () => {
     const stats = summarizeNights(
       [
-        night('2026-11-02', { usageMinutes: 360, events: { obstructive: 6, central: 0, hypopnea: 0, unclassified: 0 } }),
+        night('2026-11-02', {
+          usageMinutes: 360,
+          events: { obstructive: 6, central: 0, hypopnea: 0, unclassified: 0 },
+        }),
         night('2026-11-03', {
           usageMinutes: 120,
           sleepMinutes: 100,
@@ -81,8 +84,14 @@ describe('summarizeNights', () => {
   it('weights AHI by usage hours', () => {
     const stats = summarizeNights(
       [
-        night('2026-11-02', { usageMinutes: 60, events: { obstructive: 10, central: 0, hypopnea: 0, unclassified: 0 } }),
-        night('2026-11-03', { usageMinutes: 540, events: { obstructive: 0, central: 0, hypopnea: 0, unclassified: 0 } }),
+        night('2026-11-02', {
+          usageMinutes: 60,
+          events: { obstructive: 10, central: 0, hypopnea: 0, unclassified: 0 },
+        }),
+        night('2026-11-03', {
+          usageMinutes: 540,
+          events: { obstructive: 0, central: 0, hypopnea: 0, unclassified: 0 },
+        }),
       ],
       2,
     );

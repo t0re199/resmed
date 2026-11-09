@@ -123,7 +123,14 @@ interface CalendarHeatmapProps {
   readonly onSelectNight: (date: DateKey) => void;
 }
 
-export function CalendarHeatmap({ nights, range, palette, stale, linkState, onSelectNight }: CalendarHeatmapProps): ReactElement {
+export function CalendarHeatmap({
+  nights,
+  range,
+  palette,
+  stale,
+  linkState,
+  onSelectNight,
+}: CalendarHeatmapProps): ReactElement {
   const [metric, setMetric] = useState<Metric>('ahi');
   const radioName = useId();
   const option = useMemo(() => buildOption(nights, range, metric, palette), [nights, range, metric, palette]);
@@ -145,7 +152,10 @@ export function CalendarHeatmap({ nights, range, palette, stale, linkState, onSe
       title={
         <>
           Calendar
-          <InfoTip topic={metric === 'ahi' ? 'ahi' : 'usage'} label={metric === 'ahi' ? 'What is AHI?' : 'What is usage?'} />
+          <InfoTip
+            topic={metric === 'ahi' ? 'ahi' : 'usage'}
+            label={metric === 'ahi' ? 'What is AHI?' : 'What is usage?'}
+          />
         </>
       }
       subtitle={
@@ -172,7 +182,12 @@ export function CalendarHeatmap({ nights, range, palette, stale, linkState, onSe
       table={<NightsTable nights={nights} linkState={linkState} />}
       stale={stale}
     >
-      <Chart option={option} height={height} ariaLabel={`Calendar of ${metric === 'ahi' ? 'AHI' : 'usage'} per night`} onEvents={onEvents} />
+      <Chart
+        option={option}
+        height={height}
+        ariaLabel={`Calendar of ${metric === 'ahi' ? 'AHI' : 'usage'} per night`}
+        onEvents={onEvents}
+      />
     </ChartCard>
   );
 }

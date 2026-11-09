@@ -45,7 +45,12 @@ const PANELS: readonly Panel[] = [
   },
   { title: 'Breathing rate', unit: 'breaths/min', digits: 0, series: [{ key: 'respRate', label: 'Breathing rate' }] },
   { title: 'Tidal volume', unit: 'mL', digits: 0, series: [{ key: 'tidalVolume', label: 'Tidal volume' }] },
-  { title: 'Minute ventilation', unit: 'L/min', digits: 1, series: [{ key: 'minuteVent', label: 'Minute ventilation' }] },
+  {
+    title: 'Minute ventilation',
+    unit: 'L/min',
+    digits: 1,
+    series: [{ key: 'minuteVent', label: 'Minute ventilation' }],
+  },
   { title: 'Flow limitation', unit: '0–1', digits: 2, series: [{ key: 'flowLimitation', label: 'Flow limitation' }] },
   { title: 'Snore', unit: 'index', digits: 2, series: [{ key: 'snore', label: 'Snore' }] },
 ];
@@ -150,7 +155,12 @@ function buildOption(
     min: timeline.startMs,
     max: timeline.endMs,
     ...axisStyle,
-    axisLabel: { ...axisStyle.axisLabel, show: showLabels, formatter: (value: number) => clock(value), hideOverlap: true },
+    axisLabel: {
+      ...axisStyle.axisLabel,
+      show: showLabels,
+      formatter: (value: number) => clock(value),
+      hideOverlap: true,
+    },
     splitLine: { show: false },
     axisPointer: { label: { show: false } },
   });
@@ -198,7 +208,8 @@ function buildOption(
         max:
           panel.reference === undefined
             ? undefined
-            : (extent: { max: number }) => Math.ceil(Math.max(extent.max, (panel.reference?.value ?? 0) * 1.2) / 10) * 10,
+            : (extent: { max: number }) =>
+                Math.ceil(Math.max(extent.max, (panel.reference?.value ?? 0) * 1.2) / 10) * 10,
       })),
     ],
     dataZoom: [
@@ -237,7 +248,9 @@ function buildOption(
         const index = Math.round((time - timeline.seriesStartMs) / timeline.stepMs);
         const state = detail.hypnogram.find((part) => timestampMs(part.start) <= time && time < timestampMs(part.end));
         const rows = [
-          state === undefined ? '' : tooltipRow(palette.sleep[state.state], 'estimated state', SLEEP_LABELS[state.state]),
+          state === undefined
+            ? ''
+            : tooltipRow(palette.sleep[state.state], 'estimated state', SLEEP_LABELS[state.state]),
           ...PANELS.flatMap((panel) =>
             panel.series.map((series, seriesIndex) => {
               const value = detail.series[series.key][index] ?? null;
@@ -284,7 +297,10 @@ function buildOption(
                 silent: true,
                 itemStyle: { color: 'rgba(127,127,127,0.18)' },
                 label: { show: false },
-                data: detail.csr.map((period) => [{ xAxis: timestampMs(period.start) }, { xAxis: timestampMs(period.end) }]),
+                data: detail.csr.map((period) => [
+                  { xAxis: timestampMs(period.start) },
+                  { xAxis: timestampMs(period.end) },
+                ]),
               },
         markLine: selectionMarker,
       },
@@ -313,9 +329,13 @@ function buildOption(
           showSymbol: false,
           connectNulls: false,
           sampling: 'lttb' as const,
-          lineStyle: { width: seriesIndex === 0 ? 1.5 : 1, color: seriesIndex === 0 ? palette.accent : palette.accentSecondary },
+          lineStyle: {
+            width: seriesIndex === 0 ? 1.5 : 1,
+            color: seriesIndex === 0 ? palette.accent : palette.accentSecondary,
+          },
           itemStyle: { color: seriesIndex === 0 ? palette.accent : palette.accentSecondary },
-          areaStyle: seriesIndex === 0 && panel.series.length === 1 ? { color: palette.accent, opacity: 0.1 } : undefined,
+          areaStyle:
+            seriesIndex === 0 && panel.series.length === 1 ? { color: palette.accent, opacity: 0.1 } : undefined,
           markLine:
             seriesIndex !== 0
               ? undefined
@@ -333,10 +353,21 @@ function buildOption(
                   data: [
                     ...(panel.reference === undefined
                       ? []
-                      : [{ yAxis: panel.reference.value, lineStyle: { color: palette.reference, type: 'dashed' as const, width: 1 } }]),
+                      : [
+                          {
+                            yAxis: panel.reference.value,
+                            lineStyle: { color: palette.reference, type: 'dashed' as const, width: 1 },
+                          },
+                        ]),
                     ...(selectedMs === null
                       ? []
-                      : [{ xAxis: selectedMs, lineStyle: { color: palette.textPrimary, type: 'solid' as const, width: 1 }, label: { show: false } }]),
+                      : [
+                          {
+                            xAxis: selectedMs,
+                            lineStyle: { color: palette.textPrimary, type: 'solid' as const, width: 1 },
+                            label: { show: false },
+                          },
+                        ]),
                   ],
                 },
         })),
@@ -434,7 +465,12 @@ export function NightCharts({
 
   const legend = [
     ...SLEEP_STATES.map((state) => ({ key: state, label: SLEEP_LABELS[state], color: palette.sleep[state] })),
-    ...EVENT_TYPES.map((type) => ({ key: type, label: EVENT_LABELS[type], color: palette.events[type], shape: 'line' as const })),
+    ...EVENT_TYPES.map((type) => ({
+      key: type,
+      label: EVENT_LABELS[type],
+      color: palette.events[type],
+      shape: 'line' as const,
+    })),
     { key: 'pressure', label: 'Pressure / signal', color: palette.accent, shape: 'line' as const },
     { key: 'mask', label: 'Mask pressure', color: palette.accentSecondary, shape: 'line' as const },
   ];
@@ -450,7 +486,12 @@ export function NightCharts({
       subtitle={`Scroll or drag the bar at the bottom to zoom — all charts move together. Click an event marker to see the breathing around it. Resolution: ${detail.series.stepSec} s${loadingFiner ? ' (loading finer detail…)' : ''}.`}
       legend={<Legend entries={legend} />}
     >
-      <Chart option={option} height={CHART_HEIGHT} ariaLabel="Night timeline with therapy signals" onEvents={onEvents} />
+      <Chart
+        option={option}
+        height={CHART_HEIGHT}
+        ariaLabel="Night timeline with therapy signals"
+        onEvents={onEvents}
+      />
     </ChartCard>
   );
 }

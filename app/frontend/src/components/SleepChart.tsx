@@ -126,7 +126,11 @@ export function SleepChart({ buckets, palette, stale, onSelectBucket }: SleepCha
       }
       legend={
         <Legend
-          entries={SLEEP_STATES.map((state) => ({ key: state, label: SLEEP_LABELS[state], color: palette.sleep[state] }))}
+          entries={SLEEP_STATES.map((state) => ({
+            key: state,
+            label: SLEEP_LABELS[state],
+            color: palette.sleep[state],
+          }))}
         />
       }
       table={<BucketTable buckets={buckets} variant="sleep" />}

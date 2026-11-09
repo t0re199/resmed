@@ -33,7 +33,10 @@ export function axisLineStyle(palette: ChartPalette): {
   };
 }
 
-export function splitLineStyle(palette: ChartPalette): { show: true; lineStyle: { color: string; width: 1; type: 'solid' } } {
+export function splitLineStyle(palette: ChartPalette): {
+  show: true;
+  lineStyle: { color: string; width: 1; type: 'solid' };
+} {
   return { show: true, lineStyle: { color: palette.grid, width: 1, type: 'solid' } };
 }
 

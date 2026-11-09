@@ -44,13 +44,13 @@ export function OverviewPage(): ReactElement {
     return <Loading label="Loading…" />;
   }
   if (meta.isError) {
-    return <ErrorState title="Could not reach the data server" error={meta.error} onRetry={() => void meta.refetch()} />;
+    return (
+      <ErrorState title="Could not reach the data server" error={meta.error} onRetry={() => void meta.refetch()} />
+    );
   }
   if (bounds === null) {
     return (
-      <EmptyState title="No nights recorded yet">
-        Copy the SD card from the machine and use “Reload data”.
-      </EmptyState>
+      <EmptyState title="No nights recorded yet">Copy the SD card from the machine and use “Reload data”.</EmptyState>
     );
   }
   return <Overview bounds={bounds} />;

@@ -51,7 +51,13 @@ function buildOption(flow: FlowWindow, event: NightEvent, palette: ChartPalette)
           markArea: {
             silent: true,
             itemStyle: { color: palette.highlight },
-            label: { show: true, formatter: EVENT_LABELS[event.type], color: palette.textSecondary, fontSize: 10, position: 'insideTop' as const },
+            label: {
+              show: true,
+              formatter: EVENT_LABELS[event.type],
+              color: palette.textSecondary,
+              fontSize: 10,
+              position: 'insideTop' as const,
+            },
             data: [eventArea],
           },
         };
@@ -62,7 +68,12 @@ function buildOption(flow: FlowWindow, event: NightEvent, palette: ChartPalette)
     min: minMs,
     max: maxMs,
     ...axisStyle,
-    axisLabel: { ...axisStyle.axisLabel, show: showLabels, formatter: (value: number) => formatClockSeconds(value), hideOverlap: true },
+    axisLabel: {
+      ...axisStyle.axisLabel,
+      show: showLabels,
+      formatter: (value: number) => formatClockSeconds(value),
+      hideOverlap: true,
+    },
     splitLine: { show: false },
     axisPointer: { label: { show: false } },
   });
@@ -75,8 +86,18 @@ function buildOption(flow: FlowWindow, event: NightEvent, palette: ChartPalette)
     dataset: { source: { time, flow: flow.flow, pressure: flow.pressure } },
     axisPointer: { link: [{ xAxisIndex: 'all' }] },
     title: [
-      { text: 'Airflow  ·  L/min', left: GRID_LEFT - 4, top: 0, textStyle: { color: palette.textSecondary, fontFamily: FONT_FAMILY, fontSize: 12, fontWeight: 600 } },
-      { text: 'Pressure  ·  cmH₂O', left: GRID_LEFT - 4, top: 196, textStyle: { color: palette.textSecondary, fontFamily: FONT_FAMILY, fontSize: 12, fontWeight: 600 } },
+      {
+        text: 'Airflow  ·  L/min',
+        left: GRID_LEFT - 4,
+        top: 0,
+        textStyle: { color: palette.textSecondary, fontFamily: FONT_FAMILY, fontSize: 12, fontWeight: 600 },
+      },
+      {
+        text: 'Pressure  ·  cmH₂O',
+        left: GRID_LEFT - 4,
+        top: 196,
+        textStyle: { color: palette.textSecondary, fontFamily: FONT_FAMILY, fontSize: 12, fontWeight: 600 },
+      },
     ],
     grid: [
       { left: GRID_LEFT, right: GRID_RIGHT, top: 24, height: 150, outerBoundsMode: 'none' },
@@ -84,8 +105,23 @@ function buildOption(flow: FlowWindow, event: NightEvent, palette: ChartPalette)
     ],
     xAxis: [timeAxis(0, false), timeAxis(1, true)],
     yAxis: [
-      { type: 'value', gridIndex: 0, ...axisStyle, axisLine: { show: false }, splitLine: splitLineStyle(palette), splitNumber: 4 },
-      { type: 'value', gridIndex: 1, ...axisStyle, axisLine: { show: false }, splitLine: splitLineStyle(palette), splitNumber: 2, min: (extent: { min: number }) => Math.floor(extent.min) },
+      {
+        type: 'value',
+        gridIndex: 0,
+        ...axisStyle,
+        axisLine: { show: false },
+        splitLine: splitLineStyle(palette),
+        splitNumber: 4,
+      },
+      {
+        type: 'value',
+        gridIndex: 1,
+        ...axisStyle,
+        axisLine: { show: false },
+        splitLine: splitLineStyle(palette),
+        splitNumber: 2,
+        min: (extent: { min: number }) => Math.floor(extent.min),
+      },
     ],
     dataZoom: [{ type: 'inside', xAxisIndex: [0, 1], filterMode: 'none' }],
     tooltip: {
@@ -157,7 +193,13 @@ export function FlowWaveform({ event, palette }: FlowWaveformProps): ReactElemen
     return <Loading label="Loading breathing waveform…" />;
   }
   if (query.isError) {
-    return <ErrorState title="Could not load the breathing waveform" error={query.error} onRetry={() => void query.refetch()} />;
+    return (
+      <ErrorState
+        title="Could not load the breathing waveform"
+        error={query.error}
+        onRetry={() => void query.refetch()}
+      />
+    );
   }
   if (option === null || query.data.flow.length === 0) {
     return <ErrorState title="No waveform recorded around this event" error={null} />;

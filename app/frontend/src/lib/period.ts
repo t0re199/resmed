@@ -140,9 +140,7 @@ export function defaultGranularity(input: DateRange): Granularity {
 }
 
 function isWholeYears(from: Date, to: Date): boolean {
-  return (
-    from.getMonth() === 0 && from.getDate() === 1 && to.getMonth() === 11 && to.getDate() === 31
-  );
+  return from.getMonth() === 0 && from.getDate() === 1 && to.getMonth() === 11 && to.getDate() === 31;
 }
 
 function isWholeMonths(from: Date, to: Date): boolean {

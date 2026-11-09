@@ -8,7 +8,12 @@ export function overviewLinkState(search: string): OverviewLinkState {
 }
 
 export function readOverviewSearch(state: unknown): string | null {
-  if (typeof state === 'object' && state !== null && 'overviewSearch' in state && typeof state.overviewSearch === 'string') {
+  if (
+    typeof state === 'object' &&
+    state !== null &&
+    'overviewSearch' in state &&
+    typeof state.overviewSearch === 'string'
+  ) {
     return state.overviewSearch;
   }
   return null;

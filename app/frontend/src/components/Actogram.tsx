@@ -8,7 +8,16 @@ import type { ChartOption } from '../charts/echarts';
 import { type ChartPalette, EVENT_LABELS, SLEEP_LABELS } from '../charts/palette';
 import { readDataIndex, readSeriesId } from '../charts/params';
 import { axisLineStyle, baseTooltip, splitLineStyle, tooltipRow, tooltipTitle } from '../charts/theme';
-import { type DateKey, formatClock, formatDuration, formatNightShort, localTimeMs, parseDateKey, timestampMs, toDateKey } from '../lib/dates';
+import {
+  type DateKey,
+  formatClock,
+  formatDuration,
+  formatNightShort,
+  localTimeMs,
+  parseDateKey,
+  timestampMs,
+  toDateKey,
+} from '../lib/dates';
 import type { DateRange } from '../lib/period';
 import { ChartCard, Legend, type LegendEntry } from './ChartCard';
 import { InfoTip } from './InfoTip';
@@ -315,7 +324,8 @@ export function Actogram({
 
   let subtitle = 'Each row is one night, from 18:00 to the next day. Click a night for details.';
   if (details === null) {
-    subtitle = 'Each bar runs from first mask-on to last mask-off, colored by hours of use. Pick 31 nights or fewer to see sleep and wake periods.';
+    subtitle =
+      'Each bar runs from first mask-on to last mask-off, colored by hours of use. Pick 31 nights or fewer to see sleep and wake periods.';
   } else if (detailsLoading) {
     subtitle = 'Loading sleep and wake periods…';
   }

@@ -50,12 +50,7 @@ export function KpiTiles({ stats, single }: KpiTilesProps): ReactElement {
         unit="/h"
         detail={stats.ahi === null ? undefined : <SeverityBadge ahi={stats.ahi} />}
       />
-      <StatTile
-        label={`${avg}usage`}
-        info="usage"
-        value={formatDuration(stats.avgUsageMinutes)}
-        detail={perNight}
-      />
+      <StatTile label={`${avg}usage`} info="usage" value={formatDuration(stats.avgUsageMinutes)} detail={perNight} />
       <StatTile
         label={`${avg}estimated sleep`}
         info="sleepEstimate"
@@ -82,7 +77,9 @@ export function KpiTiles({ stats, single }: KpiTilesProps): ReactElement {
         value={formatNumber(stats.avgLeakP95)}
         unit="L/min"
         detail={
-          stats.avgLeakP95 !== null && stats.avgLeakP95 > 24 ? 'Above the 24 L/min large-leak level' : 'Large leak: above 24'
+          stats.avgLeakP95 !== null && stats.avgLeakP95 > 24
+            ? 'Above the 24 L/min large-leak level'
+            : 'Large leak: above 24'
         }
       />
       <StatTile

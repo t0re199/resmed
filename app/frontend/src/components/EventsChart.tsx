@@ -105,7 +105,9 @@ function buildOption(buckets: readonly Bucket[], palette: ChartPalette): ChartOp
             tooltipRow(palette.events[type], EVENT_LABELS[type], String(stats.events[type])),
           ),
         ];
-        const footer = perNight ? `<div style="opacity:.7;margin-top:4px">${stats.nightsWithData} nights with data</div>` : '';
+        const footer = perNight
+          ? `<div style="opacity:.7;margin-top:4px">${stats.nightsWithData} nights with data</div>`
+          : '';
         return `${tooltipTitle(bucketLongLabel(bucket))}${rows.join('')}${footer}`;
       },
     },

@@ -10,7 +10,15 @@ import tiles from '../KpiTiles.module.css';
 import { SeverityBadge } from '../SeverityBadge';
 import styles from './NightSummaryPanel.module.css';
 
-function Fact({ label, info, children }: { readonly label: string; readonly info?: GlossaryKey; readonly children: ReactNode }): ReactElement {
+function Fact({
+  label,
+  info,
+  children,
+}: {
+  readonly label: string;
+  readonly info?: GlossaryKey;
+  readonly children: ReactNode;
+}): ReactElement {
   return (
     <div className={styles.fact}>
       <dt>
@@ -64,7 +72,13 @@ export function NightSummaryPanel({ summary }: { readonly summary: NightSummary 
     <div className={styles.panel}>
       <p className={styles.narrative}>{describeNight(summary)}</p>
       <div className={tiles.grid}>
-        <StatTile label="AHI" info="ahi" value={formatNumber(summary.ahi, 2)} unit="/h" detail={<SeverityBadge ahi={summary.ahi} />} />
+        <StatTile
+          label="AHI"
+          info="ahi"
+          value={formatNumber(summary.ahi, 2)}
+          unit="/h"
+          detail={<SeverityBadge ahi={summary.ahi} />}
+        />
         <StatTile
           label="Estimated sleep"
           info="sleepEstimate"

@@ -51,8 +51,7 @@ export function PeriodControls({
 }: PeriodControlsProps): ReactElement {
   const granularityLabelId = useId();
   const shownRange = effectiveRange ?? range;
-  const clipped =
-    effectiveRange !== null && (effectiveRange.from !== range.from || effectiveRange.to !== range.to);
+  const clipped = effectiveRange !== null && (effectiveRange.from !== range.from || effectiveRange.to !== range.to);
 
   return (
     <section className={styles.controls} aria-label="Period">

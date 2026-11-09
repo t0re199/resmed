@@ -10,7 +10,14 @@ function SeverityIcon({ severity }: { readonly severity: AhiSeverity }): ReactEl
       return (
         <svg className={className} viewBox="0 0 16 16" aria-hidden="true">
           <circle cx="8" cy="8" r="7" fill="currentColor" />
-          <path d="M4.8 8.2l2.1 2.1 4.3-4.6" stroke="#fff" strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+          <path
+            d="M4.8 8.2l2.1 2.1 4.3-4.6"
+            stroke="#fff"
+            strokeWidth="1.8"
+            fill="none"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
         </svg>
       );
     case 'mild':

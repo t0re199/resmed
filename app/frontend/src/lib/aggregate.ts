@@ -124,11 +124,7 @@ function bucketEnd(start: Date, granularity: Granularity): Date {
  * Group nights into contiguous night/week/month buckets covering the whole range,
  * including buckets without data (stats = null) so gaps stay visible.
  */
-export function bucketNights(
-  nights: readonly NightSummary[],
-  input: DateRange,
-  granularity: Granularity,
-): Bucket[] {
+export function bucketNights(nights: readonly NightSummary[], input: DateRange, granularity: Granularity): Bucket[] {
   const buckets: Bucket[] = [];
   const byKey = new Map<DateKey, NightSummary[]>();
   for (const night of nights) {

@@ -72,7 +72,9 @@ export function NightDetailContent({ date, showSummary = true }: NightDetailCont
           <div className={styles.eventsLayout}>
             <EventTable events={detail.events} palette={palette} selectedKey={selectedKey} onSelect={selectEvent} />
             {selectedEvent === null ? (
-              <div className={styles.hint}>Select an event in the list (or a marker on the chart above) to see the breathing around it.</div>
+              <div className={styles.hint}>
+                Select an event in the list (or a marker on the chart above) to see the breathing around it.
+              </div>
             ) : (
               <FlowWaveform event={selectedEvent} palette={palette} />
             )}

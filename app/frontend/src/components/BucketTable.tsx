@@ -27,20 +27,42 @@ export function BucketTable({ buckets, variant }: BucketTableProps): ReactElemen
           )}
           {variant === 'events' ? (
             <>
-              <th scope="col" className="num">AHI</th>
-              <th scope="col" className="num">Obstructive</th>
-              <th scope="col" className="num">Central</th>
-              <th scope="col" className="num">Hypopnea</th>
-              <th scope="col" className="num">Unclassified</th>
-              <th scope="col" className="num">Leak p95</th>
+              <th scope="col" className="num">
+                AHI
+              </th>
+              <th scope="col" className="num">
+                Obstructive
+              </th>
+              <th scope="col" className="num">
+                Central
+              </th>
+              <th scope="col" className="num">
+                Hypopnea
+              </th>
+              <th scope="col" className="num">
+                Unclassified
+              </th>
+              <th scope="col" className="num">
+                Leak p95
+              </th>
             </>
           ) : (
             <>
-              <th scope="col" className="num">{perNight ? 'Avg usage' : 'Usage'}</th>
-              <th scope="col" className="num">{perNight ? 'Avg sleep' : 'Sleep'}</th>
-              <th scope="col" className="num">{perNight ? 'Avg awake' : 'Awake'}</th>
-              <th scope="col" className="num">{perNight ? 'Avg mask off' : 'Mask off'}</th>
-              <th scope="col" className="num">{perNight ? 'Avg awakenings' : 'Awakenings'}</th>
+              <th scope="col" className="num">
+                {perNight ? 'Avg usage' : 'Usage'}
+              </th>
+              <th scope="col" className="num">
+                {perNight ? 'Avg sleep' : 'Sleep'}
+              </th>
+              <th scope="col" className="num">
+                {perNight ? 'Avg awake' : 'Awake'}
+              </th>
+              <th scope="col" className="num">
+                {perNight ? 'Avg mask off' : 'Mask off'}
+              </th>
+              <th scope="col" className="num">
+                {perNight ? 'Avg awakenings' : 'Awakenings'}
+              </th>
             </>
           )}
         </tr>

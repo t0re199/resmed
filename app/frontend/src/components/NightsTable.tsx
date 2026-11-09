@@ -20,12 +20,24 @@ export function NightsTable({ nights, linkState }: NightsTableProps): ReactEleme
           <th scope="col">Night</th>
           <th scope="col">Mask on</th>
           <th scope="col">Mask off</th>
-          <th scope="col" className="num">Usage</th>
-          <th scope="col" className="num">Sleep (est.)</th>
-          <th scope="col" className="num">Awake</th>
-          <th scope="col" className="num">Awakenings</th>
-          <th scope="col" className="num">Efficiency</th>
-          <th scope="col" className="num">AHI</th>
+          <th scope="col" className="num">
+            Usage
+          </th>
+          <th scope="col" className="num">
+            Sleep (est.)
+          </th>
+          <th scope="col" className="num">
+            Awake
+          </th>
+          <th scope="col" className="num">
+            Awakenings
+          </th>
+          <th scope="col" className="num">
+            Efficiency
+          </th>
+          <th scope="col" className="num">
+            AHI
+          </th>
         </tr>
       </thead>
       <tbody>

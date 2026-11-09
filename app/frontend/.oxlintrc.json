@@ -1,11 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": [
-    "react",
-    "typescript",
-    "oxc",
-    "jsx-a11y"
-  ],
+  "plugins": ["eslint", "typescript", "unicorn", "oxc", "react", "jsx-a11y", "vitest"],
   "categories": {
     "correctness": "error",
     "suspicious": "warn"
@@ -14,25 +9,15 @@
     "react/rules-of-hooks": "error",
     "react/exhaustive-deps": "error",
     "react/no-array-index-key": "error",
-    "react/only-export-components": [
-      "warn",
-      {
-        "allowConstantExport": true
-      }
-    ],
+    "react/only-export-components": ["warn", { "allowConstantExport": true }],
+    // jsx: "react-jsx" is the automatic runtime: React need not be in scope.
     "react/react-in-jsx-scope": "off",
-    "typescript/consistent-type-assertions": [
-      "error",
-      {
-        "assertionStyle": "never"
-      }
-    ],
+    "typescript/consistent-type-assertions": ["error", { "assertionStyle": "never" }],
     "typescript/no-non-null-assertion": "error",
     "typescript/no-explicit-any": "error",
     "eqeqeq": "error",
     "jsx-a11y/prefer-tag-over-role": "off"
   },
-  "ignorePatterns": [
-    "dist"
-  ]
+  // Self-contained: the gate does not depend on a .gitignore listing node_modules.
+  "ignorePatterns": ["node_modules", "dist"]
 }

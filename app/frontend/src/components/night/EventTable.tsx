@@ -45,7 +45,11 @@ export function EventTable({ events, palette, selectedKey, onSelect }: EventTabl
                 <td className="num">{formatClockSeconds(event.time)}</td>
                 <td>
                   <span className={styles.type}>
-                    <span aria-hidden="true" className={styles.swatch} style={{ background: palette.events[event.type] }} />
+                    <span
+                      aria-hidden="true"
+                      className={styles.swatch}
+                      style={{ background: palette.events[event.type] }}
+                    />
                     {EVENT_LABELS[event.type]}
                   </span>
                 </td>
