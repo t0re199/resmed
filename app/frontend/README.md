@@ -1,7 +1,7 @@
 # Sleep therapy web app
 
 React + TypeScript front end for the ResMed AirSense 10 analyzer. It talks to the
-FastAPI backend described in `../docs/api.md`.
+FastAPI backend described in `../../docs/api.md`.
 
 ```bash
 npm install

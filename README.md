@@ -63,8 +63,8 @@ Requirements: [uv](https://docs.astral.sh/uv/) and Node.js ≥ 20 (macOS or Linu
 ./scripts/frontend.sh    # React dev server only, http://localhost:5173 (proxies /api to :8000)
 
 # Single server, no Node at runtime: build the UI once, then the backend serves it
-cd web && npm install && npm run build && cd ..
-uv run resmed            # http://127.0.0.1:8000
+(cd app/frontend && npm install && npm run build)
+(cd app/backend && uv run resmed)   # http://127.0.0.1:8000
 ```
 
 ## Configuration
@@ -92,7 +92,7 @@ All optional, set as environment variables (e.g. `RESMED_TZ=Europe/Rome ./script
 | `DATALOG/<date>/*_CSL.edf` | Cheyne-Stokes respiration periods |
 | `DATALOG/<date>/*_SAD.edf` | SpO2/pulse (empty unless an oximeter is attached) |
 
-Files are EDF/EDF+ and are parsed by a small built-in reader (`src/resmed/edf.py`).
+Files are EDF/EDF+ and are parsed by a small built-in reader (`app/backend/src/resmed/edf.py`).
 
 ### What is computed
 
@@ -121,25 +121,28 @@ clock was set during summer, use `RESMED_CLOCK_OFFSET_MINUTES` to give the summe
 ## Development
 
 ```bash
-uv run pytest -q                                   # backend tests
-uv run ruff check src tests && uv run ruff format src tests
-cd web && npm run lint && npm test && npm run build   # frontend lint (oxlint + tsc), tests (vitest), build
+cd app/backend && uv run pytest -q                  # backend tests
+cd app/backend && uv run ruff check src tests && uv run ruff format src tests
+cd app/frontend && npm run lint && npm test && npm run build   # frontend lint (oxlint + tsc), tests (vitest), build
 ```
 
 Project layout:
 
 ```
-src/resmed/
-  edf.py        EDF/EDF+ reader
-  loader.py     SD card index: files → nights, STR.edf daily records
-  analysis.py   events, statistics, sleep/wake estimate, time series
-  clock.py      device clock → UTC → local time
-  store.py      in-memory index + summary cache (.cache/)
-  api.py        FastAPI routes (+ serves web/dist when built)
-web/            React + TypeScript + ECharts + TanStack Query (see web/README.md)
-docs/api.md     API contract between backend and frontend
-scripts/        backend.sh, frontend.sh, dev.sh
-tests/          backend tests
+app/
+  backend/              Python (uv project: pyproject.toml, uv.lock)
+    src/resmed/
+      edf.py            EDF/EDF+ reader
+      loader.py         SD card index: files → nights, STR.edf daily records
+      analysis.py       events, statistics, sleep/wake estimate, time series
+      clock.py          device clock → UTC → local time
+      store.py          in-memory index + summary cache (.cache/)
+      api.py            FastAPI routes (+ serves app/frontend/dist when built)
+    tests/              backend tests
+  frontend/             React + TypeScript + ECharts + TanStack Query (see app/frontend/README.md)
+docs/api.md             API contract between backend and frontend
+scripts/                backend.sh, frontend.sh, dev.sh
+data/                   SD card dump (git-ignored)
 ```
 
 API endpoints (full types in [`docs/api.md`](docs/api.md)):

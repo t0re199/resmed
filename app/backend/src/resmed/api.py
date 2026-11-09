@@ -15,9 +15,11 @@ from .analysis import detail
 from .clock import default_clock
 from .store import Store
 
-ROOT = Path(__file__).resolve().parents[2]
-DATA_DIR = Path(os.environ.get("RESMED_DATA", ROOT / "data"))
-WEB_DIST = ROOT / "web" / "dist"
+# Layout: <repo>/app/backend/src/resmed/api.py
+APP_ROOT = Path(__file__).resolve().parents[3]
+REPO_ROOT = APP_ROOT.parent
+DATA_DIR = Path(os.environ.get("RESMED_DATA", REPO_ROOT / "data"))
+WEB_DIST = APP_ROOT / "frontend" / "dist"
 MAX_FLOW_SECONDS = 15 * 60
 
 app = FastAPI(title="ResMed sleep analyzer")
@@ -77,7 +79,7 @@ def reload() -> dict:
     return store.meta()
 
 
-# Serve the built frontend (web/dist) when present, with SPA fallback.
+# Serve the built frontend (app/frontend/dist) when present, with SPA fallback.
 if WEB_DIST.exists():
     app.mount("/assets", StaticFiles(directory=WEB_DIST / "assets"), name="assets")
 
