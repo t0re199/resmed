@@ -5,7 +5,11 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 run() { echo "==> $*"; "$@"; }
-run npm ci --no-audit --no-fund   # fails when package-lock.json does not match package.json
+# --no-install skips `npm ci` (which wipes node_modules and would break a running dev server);
+# the Claude Code Stop hook uses it. CI and the root validate.sh always install.
+if [[ "${1:-}" != "--no-install" ]]; then
+  run npm ci --no-audit --no-fund # fails when package-lock.json does not match package.json
+fi
 run npm run lint                  # oxlint --deny-warnings
 run npm run format                # oxfmt (writes)
 run npm run format:check          # oxfmt --check: formatting is stable
