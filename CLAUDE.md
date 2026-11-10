@@ -17,8 +17,6 @@ app/frontend/validate.sh         # npm ci, oxlint, oxfmt, tsc, vitest, vite buil
 
 Linters: ruff + ty (backend, config in `app/backend/pyproject.toml`), oxlint + oxfmt (frontend). CI in
 `.github/workflows/ci.yml` runs both gates and fails on any diff they leave. Tests must not need `data/`.
-A Claude Code Stop hook (`.claude/hooks/validate-on-stop.sh`) runs the gate of each part whose files changed
-at the end of a turn (frontend without `npm ci`); a failure is fed back and must be fixed before finishing.
 
 Layout: `app/backend/` (uv project, Python ≥ 3.12, deps in its `pyproject.toml`, never pip) and
 `app/frontend/` (npm). `data/`, `.cache/`, `docs/`, `scripts/` stay at the repo root.
