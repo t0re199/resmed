@@ -9,11 +9,12 @@ requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.128.8",
     "numpy>=2.0.2",
+    "pydantic-settings>=2.16.2",
     "uvicorn[standard]>=0.39.0",
 ]
 
 [project.scripts]
-resmed = "resmed:main"
+resmed = "resmed.cli:main"
 
 [build-system]
 requires = ["uv_build>=0.9.22,<0.10.0"]
@@ -21,6 +22,7 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
+    "httpx2>=2.16.0",
     "pytest>=9.2.0",
     "ruff>=0.17.4",
     "ty>=0.0.99",
@@ -97,8 +99,9 @@ docstring-code-format = false
 
 [tool.ty.environment]
 python-version = "3.12"
-# First-party module search path (`resmed` lives in src/); third-party resolves from `.venv`.
-root = ["./src"]
+# First-party module search paths: `resmed` lives in src/, `.` makes `tests.conftest` importable;
+# third-party resolves from `.venv`.
+root = ["./src", "."]
 
 [tool.ty.src]
 # Only our code: `.venv`, caches and anything gitignored are never checked.

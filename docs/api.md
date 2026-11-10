@@ -3,7 +3,7 @@
 Backend: FastAPI on `http://127.0.0.1:8000`, all routes under `/api`.
 All timestamps are **UTC instants**, ISO with `Z`, e.g. `"2025-07-09T20:27:45Z"`.
 The machine's own clock has a fixed offset and ignores DST; the backend converts it to UTC
-(see `src/resmed/clock.py`). Clients should display times in `Meta.timeZone`.
+(see `app/backend/src/resmed/core/clock.py`). Clients should display times in `Meta.timeZone`.
 A **night** is keyed by the calendar date of the evening it starts, noon-to-noon in the machine's
 **local** time zone (anything before 12:00 local belongs to the previous date). Example: therapy from
 22:27 on 2025-07-09 to 06:07 on 2025-07-10 (Berlin time) is night `"2025-07-09"`.

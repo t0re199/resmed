@@ -94,7 +94,7 @@ All optional, set as environment variables (e.g. `RESMED_TZ=Europe/Rome ./script
 | `DATALOG/<date>/*_CSL.edf` | Cheyne-Stokes respiration periods |
 | `DATALOG/<date>/*_SAD.edf` | SpO2/pulse (empty unless an oximeter is attached) |
 
-Files are EDF/EDF+ and are parsed by a small built-in reader (`app/backend/src/resmed/edf.py`).
+Files are EDF/EDF+ and are parsed by a small built-in reader (`app/backend/src/resmed/core/edf.py`).
 
 ### What is computed
 
@@ -139,13 +139,14 @@ Project layout:
 app/
   backend/              Python (uv project: pyproject.toml, uv.lock)
     src/resmed/
-      edf.py            EDF/EDF+ reader
-      loader.py         SD card index: files → nights, STR.edf daily records
-      analysis.py       events, statistics, sleep/wake estimate, time series
-      clock.py          device clock → UTC → local time
-      store.py          in-memory index + summary cache (.cache/)
-      api.py            FastAPI routes (+ serves app/frontend/dist when built)
-    tests/              backend tests
+      main.py           FastAPI app factory (+ serves app/frontend/dist when built)
+      settings.py       RESMED_* environment configuration
+      api/              routers, response schemas, dependency wiring, error handlers
+      services/         nights (index, sleep/wake estimate, statistics), flow, device meta
+      daos/             SD card reader (files → nights, STR.edf, EDF signals), summary cache (.cache/)
+      domain/           dataclasses shared by every layer
+      core/             EDF/EDF+ reader, device clock → UTC → local time
+    tests/              backend tests (unit/, integration/; synthetic data only)
   frontend/             React + TypeScript + ECharts + TanStack Query (see app/frontend/README.md)
 docs/api.md             API contract between backend and frontend
 run.sh                  build the UI if needed and serve the app on :8000

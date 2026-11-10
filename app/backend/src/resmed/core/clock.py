@@ -10,9 +10,9 @@ We convert at the edges:
   * API output: UTC ISO strings with "Z".
   * Night keys: noon-to-noon in the machine's local (DST-aware) time zone.
 
-Configuration (env):
-  RESMED_TZ                    IANA zone where the machine is used (default: this computer's zone)
-  RESMED_CLOCK_OFFSET_MINUTES  device clock offset from UTC (default: the zone's standard offset)
+The zone and offset come from ``resmed.settings`` (``RESMED_TZ``,
+``RESMED_CLOCK_OFFSET_MINUTES``); the composition root builds one ``Clock`` and
+passes it to the DAOs and services that need it.
 """
 
 from __future__ import annotations
@@ -43,17 +43,17 @@ def _standard_offset(tz: ZoneInfo) -> timedelta:
 
 
 class Clock:
+    """Fixed-offset device clock used in ``zone``; ``None`` picks this computer's zone and the
+    zone's standard offset."""
+
     def __init__(self, zone: str | None = None, offset_minutes: int | None = None) -> None:
-        name = zone or os.environ.get("RESMED_TZ") or _system_zone_name()
+        name = zone or _system_zone_name()
         try:
             self.tz = ZoneInfo(name)
         except (ZoneInfoNotFoundError, ValueError):
             self.tz = ZoneInfo("UTC")
             name = "UTC"
         self.zone = name
-        env_offset = os.environ.get("RESMED_CLOCK_OFFSET_MINUTES")
-        if offset_minutes is None and env_offset is not None:
-            offset_minutes = int(env_offset)
         self.offset = (
             timedelta(minutes=offset_minutes)
             if offset_minutes is not None
@@ -82,27 +82,3 @@ class Clock:
     def night_of(self, device: datetime) -> date:
         """Noon-to-noon night key in local time: before 12:00 belongs to the previous evening."""
         return (self.to_local(device).replace(tzinfo=None) - NOON).date()
-
-
-class _DefaultClock:
-    """Process-wide default clock, created lazily so the env is read on first use."""
-
-    def __init__(self) -> None:
-        self.clock: Clock | None = None
-
-
-_default = _DefaultClock()
-
-
-def default_clock() -> Clock:
-    clock = _default.clock
-    if clock is None:
-        clock = _default.clock = Clock()
-    return clock
-
-
-def set_default_clock(clock: Clock) -> None:
-    _default.clock = clock
-
-
-__all__ = ["Clock", "default_clock", "set_default_clock"]
